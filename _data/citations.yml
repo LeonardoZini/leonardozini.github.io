@@ -1,12 +1,12 @@
 metadata:
-  last_updated: "2026-10-19"
+  last_updated: "2026-11-16"
 papers:
   _FxGoFyzp5QC:
-    citations: 0
+    citations: 1
     title: "SVG-Score: Human-Aligned Evaluation of Text-to-SVG Generation"
     year: "2026"
   ufrVoPGSRksC:
-    citations: 0
+    citations: 1
     title: "SPARK: Input-Conditioned Sparse Activation Modulation for Frozen DiT-based Super-Resolution"
     year: "2026"
   W7OEmFMy1HYC:
@@ -18,11 +18,11 @@ papers:
     title: "An In-Depth Survey on Multimodal Automatic Fact-Checking Datasets"
     year: "2026"
   Tyk-4Ss8FVUC:
-    citations: 3
+    citations: 4
     title: "Diffusion Language Models: An Experimental Analysis"
     year: "2026"
   IjCSPb-OGe4C:
-    citations: 2
+    citations: 3
     title: "GramSR: Visual Feature Conditioning for Diffusion-Based Super-Resolution"
     year: "2026"
   qjMakFHDy7sC:
@@ -30,7 +30,7 @@ papers:
     title: "vHector and HeisenVec: Scalable Vector Graphics Generation Through Large Language Models"
     year: "2026"
   2osOgNQ5qMEC:
-    citations: 3
+    citations: 4
     title: "SVGauge: Towards Human-Aligned Evaluation for SVG Generation"
     year: "2025"
   u5HHmVD_uO8C:
