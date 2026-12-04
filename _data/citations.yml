@@ -1,5 +1,5 @@
 metadata:
-  last_updated: "2026-11-16"
+  last_updated: "2026-12-04"
 papers:
   _FxGoFyzp5QC:
     citations: 1
@@ -8,10 +8,6 @@ papers:
   ufrVoPGSRksC:
     citations: 1
     title: "SPARK: Input-Conditioned Sparse Activation Modulation for Frozen DiT-based Super-Resolution"
-    year: "2026"
-  W7OEmFMy1HYC:
-    citations: 1
-    title: "A Scalable Vector Graphics Latent Space"
     year: "2026"
   Y0pCki6q_DkC:
     citations: 0
@@ -22,15 +18,19 @@ papers:
     title: "Diffusion Language Models: An Experimental Analysis"
     year: "2026"
   IjCSPb-OGe4C:
-    citations: 3
+    citations: 4
     title: "GramSR: Visual Feature Conditioning for Diffusion-Based Super-Resolution"
     year: "2026"
   qjMakFHDy7sC:
     citations: 5
     title: "vHector and HeisenVec: Scalable Vector Graphics Generation Through Large Language Models"
     year: "2026"
+  W7OEmFMy1HYC:
+    citations: 1
+    title: "A Scalable Vector Graphics Latent Space"
+    year: "2026"
   2osOgNQ5qMEC:
-    citations: 4
+    citations: 5
     title: "SVGauge: Towards Human-Aligned Evaluation for SVG Generation"
     year: "2025"
   u5HHmVD_uO8C:

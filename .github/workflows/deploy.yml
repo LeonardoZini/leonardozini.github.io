@@ -55,18 +55,56 @@ on:
       - "!docs/FAQ.md"
       - "!docs/INSTALL.md"
       - "!README.md"
+  schedule:
+    - cron: "23 6 * * 1"
   workflow_dispatch:
+    inputs:
+      refresh_scholar:
+        description: Refresh citation counts from Google Scholar before deploying
+        type: boolean
+        default: true
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages' }}
 
 jobs:
+  refresh-scholar:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_scholar)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Refresh and save Google Scholar data
+        run: |
+          python bin/update_scholar_publications.py --citations-only
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add _data/citations.yml
+          if ! git diff --staged --quiet; then
+            git commit -m "Update Google Scholar citation counts"
+            git push
+          fi
+
   deploy:
+    needs: refresh-scholar
+    if: "!cancelled() && (needs.refresh-scholar.result == 'success' || needs.refresh-scholar.result == 'skipped')"
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          # A queued deployment should build the latest branch revision.
+          ref: ${{ github.event_name != 'pull_request' && github.ref || github.sha }}
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
@@ -101,8 +139,23 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Deploy 🚀
+      - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: actions/upload-pages-artifact@v3
         with:
-          folder: _site
+          path: _site
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

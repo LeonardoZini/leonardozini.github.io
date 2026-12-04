@@ -93,12 +93,12 @@ class ProfileParser(HTMLParser):
             citation_id = citation_for_view.rsplit(":", 1)[-1]
             title = self._row.get("title", "")
             if title and citation_id:
-                citations = self._row.get("citations", "0").replace("*", "")
+                citations = self._row.get("citations", "").replace("*", "").replace(",", "").strip() or "0"
                 self.records.append(
                     ScholarRecord(
                         title=title,
                         year=self._row.get("year", ""),
-                        citations=int(citations) if citations.isdigit() else 0,
+                        citations=int(citations),
                         citation_id=citation_id,
                         detail_url=urljoin(BASE_URL, detail_url),
                     )
@@ -187,7 +187,7 @@ def bibtex_escape(value: str) -> str:
 
 def authors_for_bibtex(value: str) -> str:
     names = [normalise(name) for name in value.split(",") if normalise(name)]
-    return " and ".join(names) if names else "Leonardo Zini"
+    return " and ".join(names)
 
 
 def first_author_surname(authors: str) -> str:
@@ -267,6 +267,8 @@ def render_bibtex(records: list[ScholarRecord]) -> str:
         parser.feed(fetch(record.detail_url))
         metadata = {key: normalise(value) for key, value in parser.fields.items()}
         authors = authors_for_bibtex(metadata.get("Authors", ""))
+        if not authors:
+            raise RuntimeError(f"Google Scholar returned no authors for {record.title!r}.")
         year_match = re.search(r"\b(19|20)\d{2}\b", metadata.get("Publication date", ""))
         year = year_match.group(0) if year_match else record.year
         entry_type, fields = venue_fields(metadata)
@@ -310,17 +312,20 @@ def render_citations(records: list[ScholarRecord]) -> str:
 def main() -> int:
     arguments = argparse.ArgumentParser(description=__doc__)
     arguments.add_argument("--scholar-id", default=scholar_user_id())
+    arguments.add_argument("--citations-only", action="store_true", help="Update counts without fetching publication details.")
     args = arguments.parse_args()
 
-    profile_url = f"{BASE_URL}/citations?hl=en&user={args.scholar_id}&view_op=list_works&sortby=pubdate"
+    profile_url = f"{BASE_URL}/citations?hl=en&user={args.scholar_id}&view_op=list_works&sortby=pubdate&pagesize=100"
     parser = ProfileParser()
     parser.feed(fetch(profile_url))
     if not parser.records:
         raise RuntimeError("Google Scholar returned no publication records. It may be rate limiting this request.")
 
-    BIBLIOGRAPHY_FILE.write_text(render_bibtex(parser.records), encoding="utf-8")
-    CITATIONS_FILE.write_text(render_citations(parser.records), encoding="utf-8")
-    print(f"Updated {len(parser.records)} publications from Google Scholar.")
+    citations = render_citations(parser.records)
+    if not args.citations_only:
+        BIBLIOGRAPHY_FILE.write_text(render_bibtex(parser.records), encoding="utf-8")
+    CITATIONS_FILE.write_text(citations, encoding="utf-8")
+    print(f"Updated citation counts for {len(parser.records)} Google Scholar publications.")
     return 0
 
 

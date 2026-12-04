@@ -20,4 +20,4 @@ I am a PhD student working on generative AI and computer vision. My research exp
 
 I care about research that is both technically rigorous and easy to inspect: clear evaluations, reproducible systems, and visual results that people can reason about. My recent work spans SVG generation, super-resolution, language diffusion models, and the calibration of low-cost air-quality sensors.
 
-For the complete, automatically updated publication list and citation counts, visit my [Google Scholar profile](https://scholar.google.com/citations?user=bflnHKQAAAAJ&hl=en).
+Explore my [research projects]({{ '/research/' | relative_url }}) for papers, models, code, and datasets, or browse my [publications]({{ '/publications/' | relative_url }}).
