@@ -9,6 +9,10 @@ papers:
     citations: 1
     title: "SPARK: Input-Conditioned Sparse Activation Modulation for Frozen DiT-based Super-Resolution"
     year: "2026"
+  W7OEmFMy1HYC:
+    citations: 1
+    title: "A Scalable Vector Graphics Latent Space"
+    year: "2026"
   Y0pCki6q_DkC:
     citations: 0
     title: "An In-Depth Survey on Multimodal Automatic Fact-Checking Datasets"
@@ -24,10 +28,6 @@ papers:
   qjMakFHDy7sC:
     citations: 5
     title: "vHector and HeisenVec: Scalable Vector Graphics Generation Through Large Language Models"
-    year: "2026"
-  W7OEmFMy1HYC:
-    citations: 1
-    title: "A Scalable Vector Graphics Latent Space"
     year: "2026"
   2osOgNQ5qMEC:
     citations: 5
